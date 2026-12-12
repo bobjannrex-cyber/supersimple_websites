@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lanna NHS | Digital Library</title>
+<style>
+:root{--bg:#050b1a;--panel:#0b1630;--panel2:#101f3d;--line:rgba(0,190,255,.25);--blue:#00a6ff;--cyan:#00e5ff;--white:#f1f5ff;--muted:#91a4c7;--danger:#ff627c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{min-height:100vh;background:radial-gradient(ellipse at 15% 0%,rgba(0,166,255,.14),transparent 35%),var(--bg);color:var(--white);font-family:Segoe UI,Arial,sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+.container{width:min(1160px,92%);margin:auto}
+.top-line{height:3px;background:linear-gradient(90deg,transparent,var(--blue),var(--cyan),transparent);box-shadow:0 0 16px var(--cyan)}
+header{position:sticky;top:0;z-index:5;background:rgba(5,11,26,.94);backdrop-filter:blur(15px);border-bottom:1px solid var(--line)}
+.nav{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:11px}
+.brand-mark{width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--cyan);border-radius:12px;color:var(--cyan);font-size:21px;font-weight:800;box-shadow:0 0 15px #00e5ff33}
+.brand-name{font-size:14px;font-weight:800;letter-spacing:1.3px}.brand-sub{font-size:10px;color:var(--muted);letter-spacing:2px}
+nav{display:flex;flex-wrap:wrap;gap:6px}nav a{padding:9px 12px;border-radius:8px;color:var(--muted);font-size:13px}nav a:hover{color:var(--cyan);background:#00a6ff18}
+.hero{padding:70px 0 42px}.eyebrow,.kicker{color:var(--cyan);font-size:10px;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(35px,6vw,62px);line-height:1.1;letter-spacing:-1.5px;margin:15px 0}
+h1 span{color:var(--cyan);text-shadow:0 0 24px #00e5ff55}
+.hero-copy,.muted{color:var(--muted)}.hero-copy{max-width:660px}
+.btn{display:inline-flex;justify-content:center;align-items:center;padding:11px 17px;border-radius:8px;border:1px solid var(--blue);font-weight:700;font-size:13px;cursor:pointer;background:#00a6ff12;color:var(--cyan)}
+.btn.primary{background:linear-gradient(110deg,var(--blue),var(--cyan));color:#00101d}
+.btn.danger{border-color:#ff627c88;color:#ff91a3;background:#ff627c12}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.stats,.features,.book-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.stat,.panel,.feature,.book-card{background:linear-gradient(145deg,#101f3dee,#081329f2);border:1px solid var(--line);border-radius:14px;box-shadow:0 0 22px #00a6ff1f}
+.stat{padding:18px;margin:10px 0 48px}.stat small{display:block;color:var(--muted);font-size:10px;letter-spacing:1px}.stat strong{font-size:18px}
+section{padding:25px 0 55px;scroll-margin-top:90px}.section-head{margin-bottom:20px}.section-head h2{font-size:clamp(25px,4vw,34px);margin:5px 0}
+.toolbar{padding:17px 19px;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:14px}
+.search{width:min(100%,390px);padding:12px 14px;border:1px solid var(--cyan);border-radius:9px;background:#030a19;color:var(--white);outline:none;font:inherit;font-size:13px}
+.search:focus,input:focus,select:focus,textarea:focus{box-shadow:0 0 0 2px #00e5ff33;border-color:var(--cyan)}
+.count{font-size:12px;color:var(--cyan);margin:0 0 12px}
+.book-card{padding:18px}.book-card h3{font-size:16px;margin-bottom:8px}.book-card p{font-size:12px;color:var(--muted);margin:4px 0}
+.pill{display:inline-block;margin-top:10px;padding:3px 9px;border:1px solid var(--line);border-radius:5px;color:var(--cyan);font-size:10px}
+.empty{text-align:center;padding:40px 18px}.empty h3{margin:8px 0}.empty p{color:var(--muted);font-size:13px}
+.feature{padding:20px}.feature h3{margin-bottom:6px;font-size:15px}.feature p{font-size:12px;color:var(--muted)}
+.admin-wrap{max-width:850px;margin:20px auto 55px;padding:22px}
+.admin-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}
+label{font-size:12px;color:var(--muted)}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:#030a19;color:var(--white);font:inherit;font-size:13px;outline:none}
+select option{background:#0b1630}
+.form-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.admin-list{margin-top:24px}.admin-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.admin-row p{font-size:12px;color:var(--muted)}.row-actions{display:flex;gap:7px;flex-shrink:0}
+.small-btn{padding:6px 10px;font-size:11px}
+.notice{padding:11px 13px;border:1px solid var(--line);border-radius:8px;color:var(--muted);font-size:12px;margin:12px 0}
+.notice.error{border-color:#ff627c77;color:#ff9aaa}
+.hidden{display:none!important}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:11px;margin-top:20px}
+.footer-inner{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:760px){.nav{align-items:flex-start;flex-direction:column;padding:12px 0}nav{width:100%}.stats,.features,.book-grid{grid-template-columns:1fr}.stat{margin:0}.stats{margin:10px 0 35px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.admin-wrap{padding:16px}.admin-row{align-items:flex-start;flex-direction:column}.row-actions{width:100%}}
+</style>
+</head>
+<body>
+<div class="top-line"></div>
+<header><div class="container nav">
+  <a class="brand" href="#home"><div class="brand-mark">L</div><div><div class="brand-name">LANNA NHS</div><div class="brand-sub">DIGITAL LIBRARY PORTAL</div></div></a>
+  <nav><a href="#home">Home</a><a href="#catalog">Book Catalog</a><a href="#about">About</a><a href="#admin">Administrator</a></nav>
+</div></header>
+
+<main id="publicPage">
+<div class="container">
+  <section class="hero" id="home">
+    <div class="eyebrow">Knowledge • Technology • Discovery</div>
+    <h1>Explore knowledge.<br><span>Find your next book.</span></h1>
+    <p class="hero-copy">Welcome to the Lanna National High School Library Book Search and Inventory System. Search the school's published book records using a computer, tablet, or phone.</p>
+    <div class="actions"><a class="btn primary" href="#catalog">Explore Book Catalog →</a><a class="btn" href="#about">About the System</a></div>
+  </section>
+  <div class="stats">
+    <div class="stat"><small>PLATFORM</small><strong>Digital Library</strong></div>
+    <div class="stat"><small>COLLECTION</small><strong>LANNA NHS</strong></div>
+    <div class="stat"><small>LIVE CATALOG</small><strong id="totalBooks">Connecting…</strong></div>
+  </div>
+  <section id="catalog">
+    <div class="section-head"><div class="kicker">01 / Discover</div><h2>Book Catalog</h2><p class="muted">Search by title, author, subject, or call number.</p></div>
+    <div class="panel toolbar"><div><strong>Library Collection</strong><div class="muted" style="font-size:12px">The catalog updates when the administrator changes records.</div></div><input class="search" id="searchInput" type="search" placeholder="Search books..." aria-label="Search books"></div>
+    <p class="count" id="resultCount">Connecting to online catalog…</p>
+    <div class="book-grid" id="bookGrid"></div>
+    <div class="panel empty" id="emptyState"><div style="font-size:30px;color:var(--cyan)">▤</div><h3 id="emptyTitle">Connecting to library catalog</h3><p id="emptyText">Please wait while book records load.</p></div>
+  </section>
+  <section id="about">
+    <div class="section-head"><div class="kicker">02 / System Overview</div><h2>About the Portal</h2></div>
+    <div class="features">
+      <article class="feature"><h3>Book Information</h3><p>View title, author, subject, call number, and availability.</p></article>
+      <article class="feature"><h3>Online Catalog</h3><p>Book records are stored online and shared with visitors.</p></article>
+      <article class="feature"><h3>Simple Access</h3><p>Use a modern browser on a computer or mobile device.</p></article>
+    </div>
+  </section>
+</div>
+</main>
+
+<section id="admin" class="container">
+  <div class="section-head"><div class="kicker">Administrator Access</div><h2>Library Admin Dashboard</h2><p class="muted">Sign in with the administrator account created in Firebase Authentication.</p></div>
+  <div class="panel admin-wrap">
+    <div id="loginPanel">
+      <h3>Administrator Login</h3>
+      <div class="notice">Only the authorized administrator account should be created in Firebase Console. There is no public sign-up form.</div>
+      <form id="loginForm" class="form-grid">
+        <div class="field full"><label for="adminEmail">Administrator email</label><input id="adminEmail" type="email" autocomplete="username" required></div>
+        <div class="field full"><label for="adminPassword">Password</label><input id="adminPassword" type="password" autocomplete="current-password" required></div>
+        <div class="field full"><button class="btn primary" type="submit" id="loginButton">Sign In</button></div>
+      </form>
+      <p id="loginMessage" class="notice" aria-live="polite">Enter your administrator login details.</p>
+    </div>
+
+    <div id="dashboard" class="hidden">
+      <div class="admin-top"><div><div class="kicker">Authorized Session</div><h3>Manage Book Records</h3><p class="muted" id="signedInAs" style="font-size:12px"></p></div><button class="btn" id="logoutButton" type="button">Sign Out</button></div>
+      <form id="bookForm">
+        <input id="editingId" type="hidden">
+        <div class="form-grid">
+          <div class="field"><label for="bookTitle">Book Title *</label><input id="bookTitle" maxlength="180" required></div>
+          <div class="field"><label for="bookAuthor">Author</label><input id="bookAuthor" maxlength="120"></div>
+          <div class="field"><label for="bookSubject">Subject</label><input id="bookSubject" maxlength="100"></div>
+          <div class="field"><label for="bookCallNumber">Call Number</label><input id="bookCallNumber" maxlength="60"></div>
+          <div class="field"><label for="bookAvailability">Availability</label><select id="bookAvailability"><option>Available</option><option>Not Available</option><option>For Checking</option></select></div>
+        </div>
+        <div class="form-actions"><button class="btn primary" id="saveBookButton" type="submit">Add Book</button><button class="btn hidden" id="cancelEditButton" type="button">Cancel Edit</button></div>
+      </form>
+      <p id="adminMessage" class="notice" aria-live="polite">Book records are shared through the online catalog.</p>
+      <div class="admin-list"><h3 style="margin-bottom:8px">Current Book Records</h3><div id="adminBookList" class="muted" style="font-size:13px">Loading records…</div></div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="container footer-inner"><span style="color:var(--cyan)">LANNA NHS // DIGITAL LIBRARY</span><span>Library Book Search and Inventory System</span></div></footer>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {
+  getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {
+  getFirestore, collection, addDoc, updateDoc, deleteDoc, doc,
+  onSnapshot, serverTimestamp, query, orderBy
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+/* 1) Paste the Firebase web config from your Firebase project settings. */
+const firebaseConfig = {
+  apiKey: "PASTE_API_KEY_HERE",
+  authDomain: "PASTE_PROJECT_ID_HERE.firebaseapp.com",
+  projectId: "PASTE_PROJECT_ID_HERE",
+  storageBucket: "PASTE_PROJECT_ID_HERE.firebasestorage.app",
+  messagingSenderId: "PASTE_MESSAGING_SENDER_ID_HERE",
+  appId: "PASTE_APP_ID_HERE"
+};
+
+/* 2) Paste the administrator user's UID from Firebase Authentication. */
+const ADMIN_UID = "PASTE_ADMIN_UID_HERE";
+
+const publicPage = document.getElementById("publicPage");
+const loginPanel = document.getElementById("loginPanel");
+const dashboard = document.getElementById("dashboard");
+const loginMessage = document.getElementById("loginMessage");
+const adminMessage = document.getElementById("adminMessage");
+const bookGrid = document.getElementById("bookGrid");
+const emptyState = document.getElementById("emptyState");
+const booksRef = null;
+let db, auth, booksCollection, booksCache = [];
+let stopBooksListener = null;
+
+const configReady = !Object.values(firebaseConfig).some(v => String(v).includes("PASTE_")) &&
+                    !ADMIN_UID.includes("PASTE_");
+
+function showCatalogMessage(title, message) {
+  emptyState.classList.remove("hidden");
+  document.getElementById("emptyTitle").textContent = title;
+  document.getElementById("emptyText").textContent = message;
+}
+
+function renderBooks() {
+  const term = document.getElementById("searchInput").value.trim().toLowerCase();
+  const matches = booksCache.filter(book => [
+    book.title, book.author, book.subject, book.callNumber, book.availability
+  ].join(" ").toLowerCase().includes(term));
+
+  bookGrid.replaceChildren();
+  document.getElementById("resultCount").textContent = `${matches.length} book record(s) found`;
+  document.getElementById("totalBooks").textContent = `${booksCache.length} book(s)`;
+
+  for (const book of matches) {
+    const card = document.createElement("article");
+    card.className = "book-card";
+    const title = document.createElement("h3");
+    title.textContent = book.title || "Untitled book";
+    card.append(title);
+    for (const [label, value] of [
+      ["Author", book.author], ["Subject", book.subject], ["Call Number", book.callNumber]
+    ]) {
+      const p = document.createElement("p");
+      p.textContent = `${label}: ${value || "Not recorded"}`;
+      card.append(p);
+    }
+    const status = document.createElement("span");
+    status.className = "pill";
+    status.textContent = book.availability || "Status not recorded";
+    card.append(status);
+    bookGrid.append(card);
+  }
+
+  if (matches.length) emptyState.classList.add("hidden");
+  else if (!booksCache.length) showCatalogMessage("No book records yet", "The administrator has not added verified library books.");
+  else showCatalogMessage("No matching books found", "Try another title, author, subject, or call number.");
+}
+
+function renderAdminList() {
+  const host = document.getElementById("adminBookList");
+  host.replaceChildren();
+  if (!booksCache.length) {
+    host.textContent = "No book records have been added yet.";
+    return;
+  }
+  for (const book of booksCache) {
+    const row = document.createElement("div");
+    row.className = "admin-row";
+    const details = document.createElement("div");
+    const name = document.createElement("strong");
+    name.textContent = book.title || "Untitled book";
+    const meta = document.createElement("p");
+    meta.textContent = `${book.author || "Author not recorded"} • ${book.callNumber || "No call number"} • ${book.availability || "No status"}`;
+    details.append(name, meta);
+    const buttons = document.createElement("div");
+    buttons.className = "row-actions";
+    const edit = document.createElement("button");
+    edit.className = "btn small-btn";
+    edit.type = "button";
+    edit.textContent = "Edit";
+    edit.addEventListener("click", () => startEdit(book));
+    const remove = document.createElement("button");
+    remove.className = "btn danger small-btn";
+    remove.type = "button";
+    remove.textContent = "Delete";
+    remove.addEventListener("click", () => removeBook(book.id, book.title));
+    buttons.append(edit, remove);
+    row.append(details, buttons);
+    host.append(row);
+  }
+}
+
+function startBooksListener() {
+  if (stopBooksListener) stopBooksListener();
+  const q = query(booksCollection, orderBy("title"));
+  stopBooksListener = onSnapshot(q, snapshot => {
+    booksCache = snapshot.docs.map(item => ({ id: item.id, ...item.data() }));
+    renderBooks();
+    if (auth.currentUser?.uid === ADMIN_UID) renderAdminList();
+  }, error => {
+    console.error(error);
+    showCatalogMessage("Catalog unavailable", "The online catalog could not be loaded. Check your Firebase setup and Firestore security rules.");
+    document.getElementById("resultCount").textContent = "Unable to load records";
+  });
+}
+
+function startEdit(book) {
+  document.getElementById("editingId").value = book.id;
+  document.getElementById("bookTitle").value = book.title || "";
+  document.getElementById("bookAuthor").value = book.author || "";
+  document.getElementById("bookSubject").value = book.subject || "";
+  document.getElementById("bookCallNumber").value = book.callNumber || "";
+  document.getElementById("bookAvailability").value = book.availability || "Available";
+  document.getElementById("saveBookButton").textContent = "Save Changes";
+  document.getElementById("cancelEditButton").classList.remove("hidden");
+  document.getElementById("bookTitle").focus();
+}
+
+function resetBookForm() {
+  document.getElementById("bookForm").reset();
+  document.getElementById("editingId").value = "";
+  document.getElementById("saveBookButton").textContent = "Add Book";
+  document.getElementById("cancelEditButton").classList.add("hidden");
+}
+
+async function removeBook(id, title) {
+  if (!confirm(`Delete "${title}" from the library catalog?`)) return;
+  try {
+    await deleteDoc(doc(db, "books", id));
+    adminMessage.textContent = "Book record deleted.";
+    adminMessage.classList.remove("error");
+  } catch (error) {
+    adminMessage.textContent = "Could not delete record: " + error.message;
+    adminMessage.classList.add("error");
+  }
+}
+
+document.getElementById("searchInput").addEventListener("input", renderBooks);
+
+if (!configReady) {
+  showCatalogMessage("Firebase setup required", "The website design is ready. Complete the Firebase setup steps and replace the configuration placeholders in this file to connect the shared catalog.");
+  document.getElementById("totalBooks").textContent = "Setup needed";
+  document.getElementById("resultCount").textContent = "Firebase is not connected yet";
+  loginMessage.textContent = "First connect this website to your Firebase project. Follow the setup instructions provided with this file.";
+  document.getElementById("loginButton").disabled = true;
+} else {
+  try {
+    const app = initializeApp(firebaseConfig);
+    auth = getAuth(app);
+    db = getFirestore(app);
+    booksCollection = collection(db, "books");
+    startBooksListener();
+
+    onAuthStateChanged(auth, user => {
+      if (user && user.uid === ADMIN_UID) {
+        loginPanel.classList.add("hidden");
+        dashboard.classList.remove("hidden");
+        document.getElementById("signedInAs").textContent = user.email || "Administrator";
+        renderAdminList();
+      } else {
+        if (user) signOut(auth);
+        loginPanel.classList.remove("hidden");
+        dashboard.classList.add("hidden");
+      }
+    });
+  } catch (error) {
+    console.error(error);
+    showCatalogMessage("Firebase connection error", "Check your Firebase configuration values.");
+    loginMessage.textContent = "Firebase initialization failed: " + error.message;
+  }
+}
+
+document.getElementById("loginForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  if (!auth) return;
+  const button = document.getElementById("loginButton");
+  button.disabled = true;
+  loginMessage.textContent = "Signing in…";
+  try {
+    const credential = await signInWithEmailAndPassword(
+      auth,
+      document.getElementById("adminEmail").value.trim(),
+      document.getElementById("adminPassword").value
+    );
+    if (credential.user.uid !== ADMIN_UID) {
+      await signOut(auth);
+      throw new Error("This account is not authorized as the library administrator.");
+    }
+    loginMessage.textContent = "Signed in successfully.";
+  } catch (error) {
+    loginMessage.textContent = "Sign-in failed. Check the email, password, and administrator UID.";
+    console.error(error);
+  } finally {
+    button.disabled = false;
+  }
+});
+
+document.getElementById("logoutButton").addEventListener("click", async () => {
+  await signOut(auth);
+});
+
+document.getElementById("cancelEditButton").addEventListener("click", resetBookForm);
+
+document.getElementById("bookForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  const user = auth?.currentUser;
+  if (!user || user.uid !== ADMIN_UID) {
+    adminMessage.textContent = "Administrator sign-in is required.";
+    adminMessage.classList.add("error");
+    return;
+  }
+
+  const record = {
+    title: document.getElementById("bookTitle").value.trim(),
+    author: document.getElementById("bookAuthor").value.trim(),
+    subject: document.getElementById("bookSubject").value.trim(),
+    callNumber: document.getElementById("bookCallNumber").value.trim(),
+    availability: document.getElementById("bookAvailability").value,
+    updatedAt: serverTimestamp()
+  };
+
+  if (!record.title) return;
+  const editingId = document.getElementById("editingId").value;
+  const saveButton = document.getElementById("saveBookButton");
+  saveButton.disabled = true;
+  try {
+    if (editingId) {
+      await updateDoc(doc(db, "books", editingId), record);
+      adminMessage.textContent = "Book record updated. The public catalog will refresh automatically.";
+    } else {
+      record.createdAt = serverTimestamp();
+      await addDoc(booksCollection, record);
+      adminMessage.textContent = "Book added. It is now available in the public catalog.";
+    }
+    adminMessage.classList.remove("error");
+    resetBookForm();
+  } catch (error) {
+    adminMessage.textContent = "Could not save the book. Check your Firestore security rules. " + error.message;
+    adminMessage.classList.add("error");
+    console.error(error);
+  } finally {
+    saveButton.disabled = false;
+  }
+});
+</script>
+</body>
+</html>
